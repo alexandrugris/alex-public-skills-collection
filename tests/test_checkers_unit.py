@@ -156,9 +156,11 @@ class TestCheckStyledUnit(unittest.TestCase):
             REPO_ROOT / "alexandru-style" / "brand" / "templates" / "article.html",
             REPO_ROOT / "alexandru-style" / "brand" / "templates" / "page.html",
             REPO_ROOT / "alexandru-style" / "brand" / "templates" / "document.html",
-            REPO_ROOT / "docs" / "skills-architecture.html",
             REPO_ROOT / "alexandru-style" / "tests" / "expected" / "sample-page.html",
         ]
+        rendered_arch = REPO_ROOT / "rendered" / "skills-architecture.html"
+        if rendered_arch.exists():
+            targets.append(rendered_arch)
         for path in targets:
             probs = cs.check_html(path.read_text(encoding="utf-8"), base_dir=path.parent)
             self.assertEqual(probs, [], f"{path} failed check_styled: {probs}")

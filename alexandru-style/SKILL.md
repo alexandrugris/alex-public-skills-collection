@@ -10,7 +10,7 @@ Apply Alexandru Gris's personal design system to any styled artifact: documents,
 
 ## Workflow
 
-Resolve `<SKILL_DIR>` to the directory containing this `SKILL.md` and `<SKILLS_DIR>` to its parent directory; input and output deliverables can live anywhere on disk.
+Resolve `<SKILL_DIR>` to the directory containing this `SKILL.md` and `<SKILLS_DIR>` to its parent directory; input and output deliverables can live anywhere on disk. When styling an article inside this collection without an explicit output path, write the rendered HTML and PDF outputs to the gitignored `rendered/` folder (`<SKILLS_DIR>/rendered/<slug>.html` and `<SKILLS_DIR>/rendered/<slug>.pdf`), keeping `articles/` strictly for Markdown.
 
 1. Read `design-system.md` for the exact colors, typography, motifs, space, per-medium rules, and anti-patterns. For production PDF/HTML/PPTX rendering, also consult `brand/references/production-workflow.md` and `brand/references/style-spec.md`.
 2. Apply AG Style as the default visual treatment unless the user explicitly asks for another brand or theme. Preserve supplied wording on visual-only restyling tasks.

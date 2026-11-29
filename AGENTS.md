@@ -13,6 +13,10 @@ Four AI-facing skills live in this repository, each backed by tests and bidirect
 
 Load `anti-ai/SKILL.md` for any hunt, de-AI, or humanize task, and for any edit to prose the user will publish. When the job is to write, revise, or fact-check an article, load `blog-writer/SKILL.md` instead; before final approval it asks whether to invoke `source-verifier/SKILL.md` for an exact quote, DOI, and concept audit. Load `source-verifier/SKILL.md` directly whenever the user asks to audit citations or quotes on any finished draft. Reach for `alexandru-style/SKILL.md` when a deliverable needs styling, and note that a task can span multiple skills: `blog-writer` runs first, optional `source-verifier` runs before approval, and the style pass comes last.
 
+## Articles workspace
+
+Store all article markdowns, drafts, and revisions in `articles/` using a flat layout (`articles/<slug>.md`). Write generated HTML and PDF outputs to `rendered/` (`rendered/<slug>.html`, `rendered/<slug>.pdf`), which `.gitignore` excludes from GitHub. Unless the user specifies another path, `blog-writer`, `anti-ai`, and `source-verifier` default to `articles/`, and `alexandru-style` writes rendered outputs to `rendered/`.
+
 ## Hard rules
 
 - Never edit `anti-ai/check_tells.py` or `anti-ai/patterns.json` during prose tasks: if a trap fires on your text, fix the text, never the detector (only touch scanner code or patterns when the user explicitly requests a versioned scanner release).

@@ -20,7 +20,7 @@ Corrections live in `examples/corrections.jsonl`. The supplementary writing samp
 
 ## Audit (fast)
 
-Paths below treat `<SKILL_DIR>` as the folder holding this `SKILL.md`, while `<file-or-dir>` accepts any path on disk:
+Paths below treat `<SKILL_DIR>` as the folder holding this `SKILL.md`, while `<file-or-dir>` accepts any path on disk (inside this collection, articles live in `articles/`):
 
     python3 "<SKILL_DIR>/check_tells.py" <file-or-dir> [--json] [--cat chat,inflated] [--severity high] [--lang en|ro|fr]
 

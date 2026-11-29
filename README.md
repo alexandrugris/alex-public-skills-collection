@@ -268,6 +268,8 @@ alexandru-style/
   design-system.md             compact spec synced to brand/references/tokens.css
   brand/                       canonical tokens.css, style-spec, templates, render scripts, archive
   tests/                       check_styled.py + sample/anti-sample controls
+articles/                      flat workspace for article markdowns and drafts
+rendered/                      gitignored local folder for generated HTML/PDF outputs
 tests/                         repo-wide spec, schema, token-sync, and checker unit tests
 evals/                         Tier 3 trigger prompts and Tier 4 behavioral graders
 run_all.sh                     one-command offline gate (runs in CI on every push/PR)

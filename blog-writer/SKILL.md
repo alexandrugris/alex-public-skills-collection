@@ -41,4 +41,4 @@ Execute passes in order. Each pass uses its reference file inside `<SKILL_DIR>` 
 
 ## Output
 
-Markdown article (title, kicker idea, body) with inline source links and a `## Sources` section at the end. If Alexandru asks for a styled or published artifact (HTML page, PDF, deck), hand presentation to the `alexandru-style` skill; this skill owns content, not visual styling.
+Markdown article (title, kicker idea, body) with inline source links and a `## Sources` section at the end. When working inside this collection without an explicit output path, save and edit articles in a flat layout under `articles/<slug>.md` (relative to `<SKILLS_DIR>/articles/`). If Alexandru asks for a styled or published artifact (HTML page, PDF, deck), hand presentation to the `alexandru-style` skill; this skill owns content, not visual styling.

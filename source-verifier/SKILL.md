@@ -15,7 +15,7 @@ Audits a finished draft against primary sources without letting verification loo
 
 ## Paths & portability
 
-This skill works on any Markdown draft anywhere on disk, including when symlinked into a global skills directory (`~/.codex/skills/`, `~/.claude/skills/`, `~/.agents/skills/`).
+This skill works on any Markdown draft anywhere on disk, including when symlinked into a global skills directory (`~/.codex/skills/`, `~/.claude/skills/`, `~/.agents/skills/`). Inside this collection, article drafts default to `articles/<slug>.md`.
 - Set `<SKILL_DIR>` to the directory containing this `SKILL.md`, and `<SKILLS_DIR>` to its parent directory.
 - Always invoke bundled scripts via `<SKILL_DIR>/scripts/...` and pass `<draft.md>` as an absolute path. Never assume the skills repo is `$PWD`, and never `cd` into `<SKILL_DIR>`.
 
