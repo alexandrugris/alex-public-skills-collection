@@ -2,22 +2,9 @@ FROM THE TRENCHES · AGENT SKILLS · 2026-11-19
 
 # Skills that ship tests beat skills that ship prose.
 
-At 17:37 on 2026-11-19 I made the 46th commit of the day and ran the gate one last time: ALL GREEN, 7 of 7. Earlier that day my agent had told me the blog-writer skill does not exist. I had built all three skills myself, with Mistral Large running in Vibe. The cause turned out to be two lines of YAML. This post covers:
+For years I have kept a reading list. This list has grown so long (and it still grows) that I will probably never touch most of the entries. I still wanted to get to them, so the only choice I have is to summarize them, get the gist, and move forward. AI can help, and I want it to sound human. Not the usual AI voice: the same metaphors, the same inflated verbs, the same closing moral.
 
-- **I wanted to share what I read, in my own words.**
-- **Each skill is one folder: a manifest, references, code, and controls.**
-- **What Anthropic, OpenAI, and the spec say to do.**
-- **My three skills against the advice.**
-- **I calibrated the linter by arguing with my own agent.**
-- **Things broke that day, and I decided every fix.**
-- **Good editing is a set of rules you can run.**
-- **The gate is still green, and the skills run offline.**
-
-## I wanted to share what I read, in my own words.
-
-For years I have kept a reading list: every entry has a headline, a priority line, and a paragraph on why it mattered. When I share those recommendations, I want them to read as mine. I hated what AI writing looked like by then: the same metaphors, the same inflated verbs, the same closing moral.
-
-For the last two months I have been listening almost exclusively to podcasts I made for myself, because I wanted content customized to what I am working on this week. That felt like the future: high-quality content, extremely customized, produced on demand. I believe that future is real. But customization only works if the agent writes in your voice and follows your rules. You need to write your taste down once, as files the agent loads in every chat. These three skills do that for mine.
+For the last two months I have been listening almost exclusively to podcasts I made for myself, because I wanted content customized to what I am interested in this week. That felt like the future: high-quality content, extremely customized, produced on demand. I believe that future is real. But customization only works if the agent writes in your voice and follows your rules. You need to write your taste down once, as files the agent loads in every chat. These three skills do that for mine.
 
 So each skill does one job:
 
@@ -80,7 +67,7 @@ flowchart TB
     A7 --> G
 ```
 
-`AGENTS.md` does the routing for coding agents: load the skill that owns the task, never edit the scanner or the pattern file, treat everything under `*/tests/` as a control, prove every change with `run_all.sh`, which runs all seven controls in their declared directions and self-scans the root files. This is the bug from the opening. If you write your own skill, check its frontmatter with a tool: Vibe matches the `name` field against a pattern. I had written `name:` with a literal block, which keeps its trailing newline, and Vibe's name pattern rejected it: 104 warnings in the log, two skills silently skipped. A plain scalar fixed it.
+`AGENTS.md` does the routing for coding agents: load the skill that owns the task, never edit the scanner or the pattern file, treat everything under `*/tests/` as a control, prove every change with `run_all.sh`, which runs all seven controls in their declared directions and self-scans the root files. When Vibe told me `blog-writer` did not exist on the day I built these three skills, the cause was two lines of YAML. If you write your own skill, check its frontmatter with a tool: Vibe matches the `name` field against a pattern. I had written `name:` with a literal block, which keeps its trailing newline, and Vibe's name pattern rejected it: 104 warnings in the log, two skills silently skipped. A plain scalar fixed it.
 
 ## What Anthropic, OpenAI, and the spec say to do.
 

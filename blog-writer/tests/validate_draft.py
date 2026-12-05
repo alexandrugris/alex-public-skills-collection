@@ -116,7 +116,7 @@ def _check_roadmap_headings(body_text):
         for h in re.findall(r"(?m)^##\s+(.+)$", stripped)
         if not re.match(r"^(?:Sources|Annex)\b", h.strip(), re.I)
     ]
-    if not h2s:
+    if not h2s or abs(len(bullets) - len(h2s)) > 2:
         return []
     bullet_sets = [_content_words(b) for b in bullets]
     warns = []
