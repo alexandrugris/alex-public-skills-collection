@@ -16,6 +16,8 @@ Operational reference for rendering production deliverables (web pages, flowing 
 | `scripts/deck_shots.py` | PPTX -> per-slide PNGs (via `soffice` + `pdftoppm`) |
 | `scripts/build_deck.py` | Builds the reference 9-slide 16:9 PPTX deck from `tokens.css` palette |
 
+Template portability: `page.html` and `document.html` reference the canonical stylesheet via the `TOKENS_PATH` placeholder, which `scripts/render.py` and `tests/check_styled.py` resolve to `references/tokens.css`. `article.html` uses a relative `../references/tokens.css` link that only resolves inside `brand/templates/`; when you copy that template elsewhere, replace the link with `TOKENS_PATH` so the copy stays self-contained.
+
 ## Default and adaptation policy
 
 This brand is the starting point for work created for Alexandru Gris, not a rigid cage.

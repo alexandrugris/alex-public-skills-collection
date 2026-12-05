@@ -87,6 +87,9 @@ check "AG style brand offline check (templates + palette + archive)" ok \
 check "repo-wide Tier 1-2 suite (spec, integrity, unit tests)" ok \
   python3 -m unittest discover -s tests -v
 
+check "article stats match live repo (skills + agentic articles)" ok \
+  python3 tests/check_article_stats.py
+
 check "root files self-scan (0 HIGH/MEDIUM)" ok \
   python3 -c "import json,subprocess,sys
 r=subprocess.run([sys.executable,'anti-ai/check_tells.py','--json','--severity','medium','AGENTS.md','run_all.sh','README.md'],capture_output=True,text=True)

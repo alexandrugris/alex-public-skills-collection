@@ -275,6 +275,15 @@ def audit_markdown(text: str, online: bool = False) -> dict:
                     "detail": f"Placeholder or invalid URL: {url}",
                 }
             )
+        if url.lower().startswith("http://"):
+            blocking.append(
+                {
+                    "code": "BIB_MISMATCH",
+                    "rule": "non_https_url",
+                    "line": lnk["line"],
+                    "detail": f"Non-HTTPS inline URL, use https:// instead: {url}",
+                }
+            )
         if sources_start >= 0 and norm_url not in sources_by_url:
             blocking.append(
                 {
@@ -319,6 +328,15 @@ def audit_markdown(text: str, online: bool = False) -> dict:
                     "rule": "placeholder_url",
                     "line": src["line"],
                     "detail": f"Placeholder URL in `## Sources`: {url}",
+                }
+            )
+        if url.lower().startswith("http://"):
+            blocking.append(
+                {
+                    "code": "BIB_MISMATCH",
+                    "rule": "non_https_url",
+                    "line": src["line"],
+                    "detail": f"Non-HTTPS URL in `## Sources`, use https:// instead: {url}",
                 }
             )
         if DUAL_YEAR_RE.search(label):

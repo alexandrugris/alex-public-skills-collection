@@ -4,15 +4,16 @@ FROM THE TRENCHES · AGENT SKILLS · 2026-11-19
 
 For years I have kept a reading list. This list has grown so long (and it still grows) that I will probably never touch most of the entries. I still wanted to get to them, so the only choice I have is to summarize them, get the gist, and move forward. AI can help, and I want it to sound human. Not the usual AI voice: the same metaphors, the same inflated verbs, the same closing moral.
 
-So I made the leap. For the last two months I have been listening almost exclusively to podcasts I made for myself, because I wanted content customized to what I was interested in that particular week. And it feels like the future: high-quality content, extremely customized, produced on demand. But this degree of customization, this future, only works if the agent writes in your voice and follows your rules. Hence the problem : how to write your taste down once, as files the production agent loads and evolves every time. These three skills do that for mine.
+So I made the leap. For the last two months I have been listening almost exclusively to podcasts I made for myself, because I wanted content customized to what I was interested in that particular week. And it feels like the future: high-quality content, extremely customized, produced on demand. But this degree of customization, this future, only works if the agent writes in your voice and follows your rules. Hence the problem : how to write your taste down once, as files the production agent loads and evolves every time. These four skills do that for mine.
 
-- **`anti-ai` keeps prose human:** my measured voice as 473 regex patterns plus house rules, run as code, not as a prompt.
+- **`anti-ai` keeps prose human:** my measured voice as 514 regex patterns plus house rules, run as code, not as a prompt.
 - **`blog-writer` is the pipeline that produced this post:** research with real links, structure, voice, lint, fact-check, and a gate that waits for my approval.
-- **`alexandru-style` is my site's design system:** 18 tokens and templates, so anything rendered looks like alexandrugris.ro.
+- **`source-verifier` audits quotes and concepts against primary sources:** an optional adversarial pass before approval, with guardrails so verification never rewrites the essay.
+- **`alexandru-style` is my site's design system:** 21 tokens and templates, so anything rendered looks like alexandrugris.ro.
 
 ## Structure: one folder, a manifest, references, code, and controls.
 
-The layout repeats three times. A `SKILL.md` manifest carries the frontmatter (a `name`, and a `description` written as a trigger: "use when ...") plus the instructions. A `references/` directory holds the detail, which the agent reads on demand. Code does the mechanical work. A `tests/` directory holds controls in both directions: cases that must pass and cases that must fail.
+The layout repeats four times. A `SKILL.md` manifest carries the frontmatter (a `name`, and a `description` written as a trigger: "use when ...") plus the instructions. A `references/` directory holds the detail, which the agent reads on demand. Code does the mechanical work. A `tests/` directory holds controls in both directions: cases that must pass and cases that must fail.
 
 ```mermaid
 flowchart LR
@@ -24,7 +25,7 @@ flowchart LR
     T -->|"gate"| G["run_all.sh"]
 ```
 
-`anti-ai` is `check_tells.py` (548 lines) loading `patterns.json` (473 versioned patterns; 58 high, 245 medium, 170 low severity; English, Romanian, French) and printing every hit with line, severity, and a fix. Verdicts: FAIL on any HIGH, REVIEW on MEDIUM only, PASS otherwise. The scanner exempts quotes and literal contexts and reports each exemption. The house rules measure rhythm: sentence-length bands, an em-dash budget, word length. The hard rules live in `AGENTS.md`: fix the text, never the detector; when a metaphor goes, expand it into the concrete mechanism (rule 1b); the fixtures keep their declared direction. Today that means 59 MUST-FAIL rows all firing and 24 MUST-PASS rows all clean, across 83 CSV rows in three languages. The scanner also self-scans the skill's own docs: 0 HIGH, 0 MEDIUM.
+`anti-ai` is `check_tells.py` (753 lines) loading `patterns.json` (514 versioned patterns; 60 high, 284 medium, 170 low severity; English, Romanian, French) and printing every hit with line, severity, and a fix. Verdicts: FAIL on any HIGH, REVIEW on MEDIUM only, PASS otherwise. The scanner exempts quotes and literal contexts and reports each exemption. The house rules measure rhythm: sentence-length bands, an em-dash budget, word length. The hard rules live in `AGENTS.md`: fix the text, never the detector; when a metaphor goes, expand it into the concrete mechanism (rule 1b); the fixtures keep their declared direction. Today that means 152 MUST-FAIL rows all firing and 96 MUST-PASS rows all clean, across 248 CSV rows in three languages. The scanner also self-scans the skill's own docs: 0 HIGH, 0 MEDIUM.
 
 `blog-writer` runs six passes in order:
 
@@ -37,7 +38,7 @@ flowchart LR
 
 The machine gate is `tests/validate_draft.py`; its controls are a clean draft that passes, plus a tell-laced seed and a planted-fabrication draft that must fail.
 
-`alexandru-style` is `design-system.md`, 120 lines and 18 color tokens distilled from the CSS of alexandrugris.ro. `brand/` holds the full toolkit, from the canonical `tokens.css` to eight render scripts. The bar is `tests/check_styled.py`: the sample page passes; the anti-sample (white ground, gradient headline, text shadow, dashed rules, centred copy, emoji) must fail.
+`alexandru-style` is `design-system.md`, 134 lines with a 21-token `:root` block distilled from the CSS of alexandrugris.ro. `brand/` holds the full toolkit, from the canonical `tokens.css` to eight render scripts. The bar is `tests/check_styled.py`: the sample page passes; the anti-sample (white ground, gradient headline, text shadow, dashed rules, centred copy, emoji) must fail.
 
 The wiring between them:
 
@@ -55,8 +56,8 @@ flowchart TB
     R --> A4["planted fabrication must FAIL"]
     R --> A5["style sample passes"]
     R --> A6["style anti-sample must FAIL"]
-    R --> A7["root self-scan: 0 HIGH/MEDIUM"]
-    A1 --> G["exit 0: ALL GREEN"]
+    R --> A7["+ 6 more controls, incl. root self-scan"]
+    A1 --> G["exit 0: ALL GREEN (14/14 controls)"]
     A2 --> G
     A3 --> G
     A4 --> G
@@ -65,7 +66,7 @@ flowchart TB
     A7 --> G
 ```
 
-`AGENTS.md` does the routing for coding agents: load the skill that owns the task, never edit the scanner or the pattern file, treat everything under `*/tests/` as a control, prove every change with `run_all.sh`, which runs all seven controls in their declared directions and self-scans the root files. When Vibe told me `blog-writer` did not exist on the day I built these three skills, the cause was two lines of YAML. If you write your own skill, check its frontmatter with a tool: Vibe matches the `name` field against a pattern. I had written `name:` with a literal block, which keeps its trailing newline, and Vibe's name pattern rejected it: 104 warnings in the log, two skills silently skipped. A plain scalar fixed it.
+`AGENTS.md` does the routing for coding agents: load the skill that owns the task, never edit the scanner or the pattern file, treat everything under `*/tests/` as a control, prove every change with `run_all.sh`, which runs all fourteen controls in their declared directions and self-scans the root files. When Vibe told me `blog-writer` did not exist on the day I built these four skills, the cause was two lines of YAML. If you write your own skill, check its frontmatter with a tool: Vibe matches the `name` field against a pattern. I had written `name:` with a literal block, which keeps its trailing newline, and Vibe's name pattern rejected it: 104 warnings in the log, two skills silently skipped. A plain scalar fixed it.
 
 ## What Anthropic, OpenAI, and the spec say to do.
 
@@ -78,20 +79,20 @@ flowchart TB
 - [Diataxis](https://diataxis.fr/start-here/): pick the documentation archetype on purpose (tutorial, how-to, reference, explanation); the compass is action versus cognition and study versus work.
 - [Steve Kinney's skeptical take](https://stevekinney.com/writing/agent-skills): skills are context management, not "smarter prompts"; verification skills pay off most; build the evals before the skill, with a baseline run without it.
 
-## My three skills against the advice.
+## My four skills against the advice.
 
-| Best practice (source) | anti-ai | blog-writer | alexandru-style |
-|---|---|---|---|
-| Small `SKILL.md`, progressive disclosure ([spec](https://agentskills.io/specification)) | manifest plus 7 reference docs loaded on demand | manifest plus 4 pass files | 120-line spec plus `brand/` references |
-| `description` as trigger text ([Claude](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)) | "use when prose must read as human" | "load when asked to write or revise an article" | "load for any styled deliverable" |
-| Deterministic code for the mechanical work ([Anthropic](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)) | `check_tells.py` over `patterns.json` | `validate_draft.py` calls the scanner | `check_styled.py` plus 8 render scripts |
-| Controls in both directions, CSV, negative cases ([OpenAI](https://developers.openai.com/blog/eval-skills)) | 83 fixture rows: 59 MUST-FAIL, 24 MUST-PASS | clean draft passes; seed and planted-fabrication fail | sample passes; anti-sample fails |
-| Test on every model you run ([Claude](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)) | patterns are model-agnostic regex | pipeline is model-agnostic; voice lives in references | tokens are model-agnostic |
-| Freedom matched to hazard ([Claude](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)) | scanner advises; it never edits text | review gate waits for approval; escalation routes to Pass 1 | checker advises; a human renders |
-| One concern per folder ([Building effective agents](https://www.anthropic.com/research/building-effective-agents)) | linter only | pipeline only | style only |
-| Doc archetypes ([Diataxis](https://diataxis.fr/start-here/)) | references are reference-type docs | Pass 1 picks the article archetype | per-medium recipes in the manifest |
-| Reviewable in code review, pin a commit ([Vibe](https://docs.mistral.ai/vibe/code/cli/skills)) | one repo, one gate script | same repo, same gate | same repo, same gate |
-| Frontmatter checked by a tool ([spec](https://agentskills.io/specification)) | the literal-block `name` newline bug; plain scalar fixed it | same fix | same fix |
+| Best practice (source) | anti-ai | blog-writer | source-verifier | alexandru-style |
+|---|---|---|---|---|
+| Small `SKILL.md`, progressive disclosure ([spec](https://agentskills.io/specification)) | manifest plus 7 reference docs loaded on demand | manifest plus 4 pass files | manifest plus 2 scripts and 2 references | 134-line spec plus `brand/` references |
+| `description` as trigger text ([Claude](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)) | "use when prose must read as human" | "load when asked to write or revise an article" | "audit quotes, DOIs, and concepts on a finished draft" | "load for any styled deliverable" |
+| Deterministic code for the mechanical work ([Anthropic](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)) | `check_tells.py` over `patterns.json` | `validate_draft.py` calls the scanner | `audit_sources.py` plus `guardrails.py` snapshot/check | `check_styled.py` plus 8 render scripts |
+| Controls in both directions, CSV, negative cases ([OpenAI](https://developers.openai.com/blog/eval-skills)) | 248 fixture rows: 152 MUST-FAIL, 96 MUST-PASS | clean draft passes; seed and planted-fabrication fail | clean draft passes; bad citations fail; essay collapse blocked | sample passes; anti-sample fails |
+| Test on every model you run ([Claude](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)) | patterns are model-agnostic regex | pipeline is model-agnostic; voice lives in references | verifier protocol is read-only and model-agnostic | tokens are model-agnostic |
+| Freedom matched to hazard ([Claude](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)) | scanner advises; it never edits text | review gate waits for approval; escalation routes to Pass 1 | max 2 audit loops with a hard stop; impasses go to the author | checker advises; a human renders |
+| One concern per folder ([Building effective agents](https://www.anthropic.com/research/building-effective-agents)) | linter only | pipeline only | verification only | style only |
+| Doc archetypes ([Diataxis](https://diataxis.fr/start-here/)) | references are reference-type docs | Pass 1 picks the article archetype | protocol and custodian rules are reference-type docs | per-medium recipes in the manifest |
+| Reviewable in code review, pin a commit ([Vibe](https://docs.mistral.ai/vibe/code/cli/skills)) | one repo, one gate script | same repo, same gate | same repo, same gate | same repo, same gate |
+| Frontmatter checked by a tool ([spec](https://agentskills.io/specification)) | the literal-block `name` newline bug; plain scalar fixed it | same fix | same fix | same fix |
 
 The gain: the mechanical parts run the same on every machine and every model, and a control that stops firing tells me a pattern broke. The cost is maintenance. Every pattern bump is a version bump with fixtures to keep green, and the regex linter overreaches by design, so REVIEW stays a human call.
 
@@ -121,9 +122,9 @@ From the sources, the principles behind these skills:
 
 ## The gate is still green, and the skills run offline.
 
-`bash run_all.sh` still exits 0 with all seven controls in their declared direction. A fresh session loads all three skills after the frontmatter fix. If you want to try the skills, the collection is MIT-licensed and runs offline with plain Python: no accounts, no telemetry. This post lives in the repo at `docs/skills-architecture.md`.
+`bash run_all.sh` still exits 0 with all fourteen controls in their declared direction. A fresh session loads all four skills after the frontmatter fix. If you want to try the skills, the collection is MIT-licensed and runs offline with plain Python: no accounts, no telemetry. This post lives in the repo at `articles/skills-architecture.md`.
 
-Colophon: I designed, built, and iterated these three skills with Mistral Large as the model, running in Vibe, across 46 commits on 2026-11-19. The patterns, gates, and numbers are mine; the format belongs to the open standard.
+Colophon: I designed, built, and iterated these four skills with Mistral Large as the model, running in Vibe, across 46 commits on 2026-11-19. The patterns, gates, and numbers are mine; the format belongs to the open standard.
 
 ## Sources
 

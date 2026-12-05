@@ -331,7 +331,7 @@ class TestSourceVerifierUnit(unittest.TestCase):
             "with a second wrapped line saying \"not a citation quote\".\n\n"
             "## Body.\n\n"
             "See [OECD report](https://www.oecd.org/skills/) (2020) and "
-            "[Wikipedia entry](http://en.wikipedia.org/wiki/Holding_(psychology)). "
+            "[Wikipedia entry](https://en.wikipedia.org/wiki/Holding_(psychology)). "
             "Curly quote: “a social context that reduces disturbing affect”. "
             "Romanian: „un spațiu sigur pentru gândire”. "
             "French: « un espace qui contient l'angoisse ». "
