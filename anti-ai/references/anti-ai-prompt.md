@@ -87,12 +87,16 @@ If a passage has parallel items (three books, three authors, three examples), it
 bullet points with a lead that stands out, then say why. Do not disguise it as three parallel
 sentences. If it is not a list, write the idea as prose. Never both.
 
-**7. No crime-novel register for simple facts.**
-No teasers, suspense, punchlines, scene-setting or personification for small content:
-"the next question is the one waiting on your desk tonight", "the plot thickens", "here
-is the twist", "the moment of truth", "the clock is ticking", "the real question is".
-If the fact is small, write it small. Suspense only for facts that earn it, and then only
-with concrete stakes.
+**7. No crime-novel or theatrical register for simple or technical facts.**
+No teasers, suspense, punchlines, theatrical scene-setting, or personification for small or
+technical content: "the next question is the one waiting on your desk tonight", "the plot
+thickens", "here is the twist", "the moment of truth", "the clock is ticking", "the real
+question is". Do not open a technical or analytical piece like a stage drama or magazine
+feature ("Twenty-five rejected sentences sit inside the database...", stacked "One entry...
+A second entry..." vignettes, or borrowed room-drama props before stating the problem).
+A technical piece opens plainly with the engineering problem, workflow, or claim. If the
+fact is small, write it small. Suspense only for facts that earn it, and then only with
+concrete stakes.
 
 **8. No filler openers or throat-clearing.**
 "There is a common thread", "In today's fast-paced world", "Let's dive in", "Without
@@ -138,10 +142,12 @@ layoffs -> they ask about selection -> silence). No "nobody is told" passives: n
 actor who stayed silent and why ("HR never states who will be let go, or by what
 criteria.").
 
-Literary scenes are explicit, not summarized: describe the room, the objects, the light,
-who stands and who sits, and render every feeling as observable behavior - where people
-look, what they do with their hands, what they actually say. "People are afraid" alone is
-a label; "faces stiffen in the front rows, and at the back hands grip paper coffee cups" is a scene.
+In fiction and narrative or organizational essays (never as forced drama at the start of a
+technical or architecture piece), literary scenes are explicit, not summarized: describe
+the room, the objects, the light, who stands and who sits, and render every feeling as
+observable behavior - where people look, what they do with their hands, what they actually
+say. "People are afraid" alone is a label; "faces stiffen in the front rows, and at the
+back hands grip paper coffee cups" is a scene.
 
 Active voice dominates: the actor sits in the subject ("He tells the managers to project
 confidence"). Passive only when the actor is truly unknown, and even then name the

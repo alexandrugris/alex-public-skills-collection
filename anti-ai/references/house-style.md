@@ -47,7 +47,8 @@ cuvinte) si 2014-2025 (eseuri, ~10.400 cuvinte). Vocea curenta = era recenta:
     "remarkable", "compelling", "intriguing") sunt interzise, exceptand descrierea fizica.
     Altfel: taie cuvantul sau explica concret ce anume produce reactia.
 14. Fara registru noir la fapte simple, daca faptul e mic, scrie-l mic; fara teaser, fara
-    suspense, fara punchline, fara decor de scena.
+    suspense, fara punchline, fara decor de scena, si fara deschideri teatrale sau
+    dramatice la texte tehnice (incepe direct cu problema sau motivatia).
 
 ## Confirmari dure din corpus
 

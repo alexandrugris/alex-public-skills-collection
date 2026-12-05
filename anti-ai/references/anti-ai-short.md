@@ -14,14 +14,17 @@ syllable words: "use" not "utilize", "show" not "demonstrate", "many" not "numer
 "intriguing") unless they describe something physical; cut the word or say concretely
 how it lands. No self-certified honesty about your own speech ("to be honest", "the
 honest answer", "frankly"), only when it describes a person. A list stays a list:
-parallel items become bullet points, never three parallel sentences. No crime-novel
-register for simple facts (no "the question waiting on your desk tonight", "the plot
-thickens", "here is the twist"). No filler openers ("There is a common thread", "In
-today's fast-paced world", "Let's dive in", "It is important to note that"). No hedge
-clusters ("essentially" and "albeit" and "in different guises"). No moral at the end,
-end on an image or a fact. Say what a thing is, not what it is not; frame advice as a
-conditional rather than an order; keep active voice with the actor in the subject, and
-render scenes through physical detail and observable behavior rather than emotion labels.
+parallel items become bullet points, never three parallel sentences. No crime-novel or
+theatrical register for simple or technical facts (no "the question waiting on your desk
+tonight", "the plot thickens", "here is the twist", and do not open a technical piece like
+a stage drama with dramatized object counts or stacked vignettes). No filler openers
+("There is a common thread", "In today's fast-paced world", "Let's dive in", "It is
+important to note that"). No hedge clusters ("essentially" and "albeit" and "in different
+guises"). No moral at the end, end on an image or a fact. Say what a thing is, not what it
+is not; frame advice as a conditional rather than an order; keep active voice with the
+actor in the subject, and render scenes (in narrative essays and fiction, never as forced
+drama in technical prose) through physical detail and observable behavior rather than
+emotion labels.
 Do not be elliptical: spell out how each theory connects to the scene, and avoid chained
 "starts from X, asks Y, answers Z" funnels.
 Core sentences 12-22 words, varied; enumerations may run longer, but not everywhere;
