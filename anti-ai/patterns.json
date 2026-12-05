@@ -1,5 +1,5 @@
 {
-  "version": "0.16.0",
+  "version": "0.17.0",
   "updated": "2026-12-05",
   "categories": {
     "chat": "Resturi de chatbot",
@@ -10335,7 +10335,7 @@
       "cat": "metaphor",
       "lang": "any",
       "severity": "medium",
-      "regex": "\\bslide into\\b",
+      "regex": "\\bslid(?:e|es|ing)? into\\b",
       "label": "slide into",
       "fix": "Spune patternul concret: fall into old patterns."
     },
@@ -10452,7 +10452,7 @@
       "cat": "structure",
       "lang": "any",
       "severity": "medium",
-      "regex": "\\bthe (?:deeper|real|bigger|underlying) (?:problem|issue|risk) is[^.\\n]{0,40}:",
+      "regex": "\\bthe (?:deeper|real|bigger|underlying) (?:problem|issue|risk) is[^.\\n]{0,40}:|\\b(?:runs?|goes|cuts?) deeper than\\b",
       "label": "the deeper problem is harder to catch: (reveal frame)",
       "fix": "Spune afirmatia direct, fara setup si dezvaluire."
     },
@@ -10488,7 +10488,7 @@
       "cat": "structure",
       "lang": "any",
       "severity": "medium",
-      "regex": "\\bmost (?:\\w+ ){0,2}(?:commentary|commentators|observers|pundits|coverage) (?:draws?|takes?|reaches?) (?:one|the same|a) (?:predictable|obvious|familiar) (?:lesson|conclusion)\\b",
+      "regex": "\\bmost (?:\\w+ ){0,2}(?:commentary|commentators|observers|pundits|coverage) (?:draws?|takes?|reaches?) (?:one|the same|a) (?:predictable|obvious|familiar) (?:lesson|conclusion)\\b|\\b(?:claim|idea|view|belief|lesson)s? common (?:across|in|among) (?:\\w+ ){0,2}(?:books|circles|commentary|literature|writing)\\b",
       "label": "most commentary draws one predictable lesson (strawman consensus)",
       "fix": "Numeste sursa sau scrie: a common reading."
     },
@@ -10509,6 +10509,231 @@
       "regex": "\\b(?:job|role|world|model|industry|picture|logic|career|life|org chart) (?:turns?|turned|is turned|flips?|flipped) upside down\\b",
       "label": "job turns upside down (dead metaphor)",
       "fix": "Spune ce se schimba concret."
+    },
+    {
+      "id": "structure.ordinal_debate",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bthe (?:first|second|third|fourth|fifth|sixth|next|final) (?:debate|question|tension|lens|camp|area) (?:asks|opens|sits|concerns|turns|tests|begins)\\b",
+      "label": "the second debate asks... (ordinal scaffold)",
+      "fix": "Pune intrebarea direct sau deschide pe sursa."
+    },
+    {
+      "id": "structure.count_wrapper",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:two|three|four|sharper|deeper|hard) (?:hard |sharp |key |major )?(?:limits|critiques|objections|caveats) (?:in|to|bound|apply)\\b|\\bshow sharper limits\\b",
+      "label": "two hard limits / show sharper limits (count wrapper)",
+      "fix": "Deschide direct pe criticul numit."
+    },
+    {
+      "id": "structure.pseudo_cleft",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bwhat (?:works|survives|remains|counts|changes)\\b[^.!?\\n]{0,80}?\\bis\\b",
+      "label": "what works/survives... is (pseudo-cleft reveal)",
+      "fix": "Spune afirmatia direct, cu sursa."
+    },
+    {
+      "id": "structure.zoom_out",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:zooming|stepping|pulling) back(?: out)?\\b|\\bzooming out\\b|\\bfrom earlier in this (?:article|essay|post)\\b|\\bthe digressions above\\b",
+      "label": "zooming back out / from earlier in this article (recap bridge)",
+      "fix": "Taie recapitularea si deschide direct pe afirmatie."
+    },
+    {
+      "id": "structure.abstract_until",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bsounds? (?:abstract|simple|vague|theoretical) until\\b|\\bbecomes? concrete (?:when|once)\\b",
+      "label": "sounds abstract until / becomes concrete when (wrapper)",
+      "fix": "Pune o intrebare directa sau deschide pe exemplu."
+    },
+    {
+      "id": "structure.one_reason",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bfor one (?:basic|simple|key|core) reason\\b",
+      "label": "for one basic reason: (reveal frame)",
+      "fix": "Spune motivul din prima propozitie."
+    },
+    {
+      "id": "structure.worth_knowing",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:gotcha|thing|detail|lesson|point|trick)s? worth (?:knowing|remembering|mentioning)\\b",
+      "label": "one gotcha worth knowing (announcer)",
+      "fix": "Spune direct faptul sau defectul."
+    },
+    {
+      "id": "structure.behind_all",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bbehind (?:all (?:of )?)?(?:this|that|it all)\\s*[:.]",
+      "label": "behind all of this (announcer recap)",
+      "fix": "Numeste direct obiceiul sau mecanismul."
+    },
+    {
+      "id": "structure.side_by_side",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:putting|placing|laying out|setting) (?:those|these|the|them) (?:[\\w-]+ )?side by side\\b",
+      "label": "putting those side by side clarifies (table wrapper)",
+      "fix": "Pune intrebarea directa la care raspunde tabelul."
+    },
+    {
+      "id": "structure.audience_maxim",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bfor (?:builders|teams|leaders|engineers|founders|developers|readers|managers)\\b[^.\\n]{0,80}\\bthe (?:practical|real|key|main|simple) (?:rule|lesson|takeaway) is\\b",
+      "label": "for builders..., the practical rule is (audience maxim)",
+      "fix": "Adreseaza-te cititorului cu un conditional: If you..."
+    },
+    {
+      "id": "structure.every_eventually",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bevery [\\w-]+(?: [\\w-]+)? eventually (?:meets|faces|hits|runs into|confronts)\\b",
+      "label": "every X eventually meets Y (dramatic opener)",
+      "fix": "Deschide pe sursa sau pe mecanismul concret."
+    },
+    {
+      "id": "structure.no_longer_it_is",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bis no longer\\b[^.!?;\\n]{0,100};\\s*it(?:'s| is)\\b",
+      "label": "is no longer X; it is Y (disguised negation)",
+      "fix": "Spune direct ce este acum, fara a deschide cu ce nu mai este."
+    },
+    {
+      "id": "structure.away_into",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "low",
+      "regex": "\\bturns?\\b[^.\\n]{0,60}\\baway from\\b[^.\\n]{0,80}\\binto\\b",
+      "label": "turns X away from A and into B (disguised negation)",
+      "fix": "Spune direct ce devine sistemul."
+    },
+    {
+      "id": "structure.whole_method",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:that|this)(?: \\w+)? is the whole (?:method|point|story|trick|game|secret|idea)\\b",
+      "label": "that split is the whole method (closing maxim)",
+      "fix": "Taie maxima; inchide pe actiunea concreta."
+    },
+    {
+      "id": "structure.syllabus_roadmap",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bthe (?:why|how|what), (?:then )?the \\w+",
+      "label": "the why, then the machinery (syllabus teaser)",
+      "fix": "Enumera afirmatiile concrete sau sectiunile."
+    },
+    {
+      "id": "structure.abstract_sits",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:gap|trade-?off|tension|risk|bottleneck|difference|challenge)s? sits? (?:in|between|at|inside)\\b",
+      "label": "a tradeoff sits in X (personified sits)",
+      "fix": "Numeste actorul sau lucrurile intre care sta diferenta."
+    },
+    {
+      "id": "structure.infinite_finite",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\binfinite\\b[^.\\n]{0,60}\\bfinite\\b",
+      "label": "infinite X and finite Y (poster chiasmus)",
+      "fix": "Numeste lucrurile concrete care cresc si ce ramane fix."
+    },
+    {
+      "id": "metaphor.shelf_life",
+      "cat": "metaphor",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:finite|limited|short) shelf life\\b",
+      "label": "finite shelf life (dead metaphor)",
+      "fix": "Spune ce inlocuieste componenta si cand."
+    },
+    {
+      "id": "metaphor.dead_weight",
+      "cat": "metaphor",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bdead weight\\b",
+      "label": "dead weight (dead metaphor)",
+      "fix": "Spune concret: useless, unused, adds cost."
+    },
+    {
+      "id": "metaphor.baked_into",
+      "cat": "metaphor",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bbaked (?:in|into)\\b",
+      "label": "baked into (dead metaphor)",
+      "fix": "Spune concret: encoded in, included in, part of."
+    },
+    {
+      "id": "metaphor.hits_ceiling",
+      "cat": "metaphor",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bhits? (?:a|the) (?:ceiling|wall)\\b",
+      "label": "hits a ceiling / wall (dead metaphor)",
+      "fix": "Spune limita concreta: runs out of data, stops improving."
+    },
+    {
+      "id": "metaphor.lock_in_place",
+      "cat": "metaphor",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\block(?:s|ed)? (?:that|this|it|the) [\\w-]+ in place\\b",
+      "label": "locked that fix in place (dead metaphor)",
+      "fix": "Spune mecanismul: reruns the check on every commit."
+    },
+    {
+      "id": "metaphor.where_lives",
+      "cat": "metaphor",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bis where (?:\\w+ ){0,4}(?:lives|live|happens|sits|belongs)\\b",
+      "label": "is where X lives (place metaphor)",
+      "fix": "Spune direct relatia concreta."
+    },
+    {
+      "id": "metaphor.same_coin",
+      "cat": "metaphor",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:two sides|other side) of the same coin\\b",
+      "label": "other side of the same coin (dead idiom)",
+      "fix": "Taie expresia si treci direct la al doilea caz."
+    },
+    {
+      "id": "metaphor.sharper_light",
+      "cat": "metaphor",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bputs? [^.\\n]{3,80} in a (?:new|sharper|different|clearer|harsher) light\\b",
+      "label": "puts X in a sharper light (announcer metaphor)",
+      "fix": "Spune ce explica rezultatul concret."
     }
   ]
 }

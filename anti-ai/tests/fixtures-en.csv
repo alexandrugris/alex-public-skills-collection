@@ -121,3 +121,59 @@ en,FAIL,weight.earns_seat,The human manager who earns their seat does three thin
 en,PASS,,The fund earns a seat on the board after the second round.
 en,FAIL,metaphor.upside_down,"Inside the company, the manager's job turns upside down."
 en,PASS,,He turned the bucket upside down and sat on it.
+en,FAIL,metaphor.slide_into,High safety slides into polite comfort and weaker output.
+en,PASS,,High safety turns into polite comfort and weaker output.
+en,FAIL,structure.reveal_deeper,Empirical critics argue that the field downside runs deeper than mislabeled niceness.
+en,PASS,,The cable runs under the floor of the server room.
+en,FAIL,structure.strawman_consensus,That whiteboard speech repeats a claim common across leadership books.
+en,PASS,,That whiteboard speech repeats a common reading of leadership.
+en,FAIL,structure.ordinal_debate,The second debate asks whether raising psychological safety keeps hard tensions open.
+en,PASS,,Does more psychological safety keep people talking about hard tensions?
+en,FAIL,structure.count_wrapper,Critics push back on two hard limits in that argument.
+en,PASS,,Berti and Simpson argue that paradox theory skips over power.
+en,FAIL,structure.pseudo_cleft,What survives the marketing is the durable core of agent engineering.
+en,PASS,,Cognition reports that single-threaded writes work in production.
+en,FAIL,structure.zoom_out,Zooming back out from the examples reveals one structural shift.
+en,PASS,,Assembling an agent prototype stopped being the engineering bottleneck.
+en,FAIL,structure.abstract_until,Architecture becomes concrete when you trace the wire.
+en,PASS,,"In Anthropic's study, a solo coding run shipped broken keyboard input."
+en,FAIL,structure.one_reason,Every pitch warrants skepticism for one basic reason: agents are probabilistic.
+en,PASS,,"Agent systems remain probabilistic, so every headline multiplier needs checking."
+en,FAIL,structure.worth_knowing,One gotcha worth knowing: frontmatter is checked by a machine.
+en,PASS,,One gotcha: Vibe rejects a name with a trailing newline.
+en,FAIL,structure.behind_all,OpenAI's playbook summarizes the core habit behind all of this.
+en,PASS,,OpenAI's playbook puts the habit in three verbs.
+en,FAIL,structure.side_by_side,Putting those choices side by side clarifies what each mechanism buys.
+en,PASS,,"What does each choice buy, and what does it cost?"
+en,FAIL,structure.audience_maxim,"For builders designing agentic systems today, the practical rule is to invest in checks."
+en,PASS,,"If you build agentic systems today, the pieces worth your time are the scripts that check links and quotes."
+en,FAIL,structure.every_eventually,Every hand-crafted wrapper eventually meets Rich Sutton's Bitter Lesson.
+en,PASS,,Rich Sutton's Bitter Lesson observes that general methods win over hand-written rules.
+en,FAIL,structure.no_longer_it_is,The hard part is no longer building a demo; it is proving the agent works.
+en,PASS,,The old rule of five tool calls stopped holding once runtimes pinned the prefix.
+en,FAIL,structure.away_into,That turns the architecture away from a chat call and into a runtime.
+en,PASS,,"The runtime has five parts wired into traces, evaluators, and a release gate."
+en,FAIL,structure.whole_method,That split is the whole method.
+en,PASS,,That split took two releases to get right.
+en,FAIL,structure.syllabus_roadmap,"The rest of this post covers the why, then the machinery, then the mapping."
+en,PASS,,The references explain the why of each rule in plain words.
+en,FAIL,structure.abstract_sits,A second tradeoff sits in skill routing.
+en,PASS,,Skill routing adds a second tradeoff.
+en,FAIL,structure.infinite_finite,Progressive disclosure remains useful because private context is infinite and attention is still finite.
+en,PASS,,Progressive disclosure stays useful because private notes keep growing while the context window stays fixed.
+en,FAIL,metaphor.shelf_life,"By that logic, three layers of this repository have a finite shelf life."
+en,PASS,,"By that logic, stronger models will replace three layers of this repository."
+en,FAIL,metaphor.dead_weight,Rigid wrappers turn into dead weight once models plan well.
+en,PASS,,Rigid wrappers become useless once models plan well.
+en,FAIL,metaphor.baked_into,Those practices are already baked into modern models.
+en,PASS,,Modern models and agent runners already encode those practices.
+en,FAIL,metaphor.hits_ceiling,Domain structure still wins when compute or data hits a ceiling.
+en,PASS,,Domain structure still wins when there is little compute or data.
+en,FAIL,metaphor.lock_in_place,The offline gate locked that fix in place for future runs.
+en,PASS,,The offline gate now reruns those fixtures on every later change.
+en,FAIL,metaphor.where_lives,REVIEW is where good human writing lives.
+en,PASS,,The config folder holds the scanner patterns.
+en,FAIL,metaphor.same_coin,The last two months showed me the other side of the same coin.
+en,PASS,,The last two months showed me what customized podcasts can do.
+en,FAIL,metaphor.sharper_light,That finding puts the chief technology officer's whiteboard speech in a sharper light.
+en,PASS,,Their results explain the chief technology officer's whiteboard speech.

@@ -25,7 +25,10 @@ apoi un paragraf care spune DE CE. Asa arata lista lui.
 4. Heading = propozitie declarativa cu punct final. Europe wrote the answer down two centuries ago.
 5. Nucleu de 12-22 de cuvinte. Enumararile pot alerga lung (postul de leadership: medie 28.5), dar nu
    peste tot; clauzele din enumerate raman scurte. Zero em-dash. Colon ca pauza de apoteza.
-6. Prima persoana, rar: the one I can point to, 2 ori in 29 de propozitii.
+6. Prima persoana, rar: the one I can point to, 2 ori in 29 de propozitii. In vocea curenta,
+   vorbesti direct cititorului (you/your ~10,7/k) si pui intrebari directe in locul rubricilor
+   indirecte ("the debate asks whether..." -> intrebarea directa), cel mult un grup de intrebari
+   pe sectiune ca sa nu alunece in format intrebare-raspuns.
 7. Substantiv concret, nu categorie: freedom has a flag.
 8. Zero vorbire de model, zero hedge-uri in grup.
 9. Fara "honest" despre propria vorbire. Interzis, exceptie: referinta la o persoana.

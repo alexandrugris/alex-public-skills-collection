@@ -15,6 +15,7 @@ must give way to the concrete thing. No acceptable figure of speech.
 - "weapons" is allowed only when the sentence is actually about "weapons".
 - Prefer "sustain" or "handle" over "bear" unless talking about an actual bear ("bear the loss" -> "sustain the loss").
 - A model or software system cannot "eat", "digest", or "feel": state what the model actually replaces or makes obsolete ("when the model will eat it" -> "what survives stronger models").
+- Dead metaphors and similes follow the same test: cut "finite shelf life", "dead weight", "baked into", "hits a ceiling", "locked in place", "is where X lives", "other side of the same coin", "puts X in a sharper light", and "rot" unless talking about physical decay, plus punchline similes that contradict the facts ("like a book neither of us had read").
 Quotations are exempt: a quoted metaphor stays, but it must be marked as a quotation and
 attributed.
 
@@ -102,7 +103,9 @@ concrete stakes.
 "There is a common thread", "In today's fast-paced world", "Let's dive in", "Without
 further ado", "It is important to note that", "At the end of the day", "In conclusion",
 "To sum up", "Key takeaway", "That's a great point", "I hope this helps", "Let me know
-if you'd like me to". Cut them and start with the fact.
+if you'd like me to", plus self-referential section labels ("The closing chapter:",
+"The main chapters above...", "for readers who want the literature review in one place").
+Cut them and start with the fact.
 
 **9. No hedges in groups.**
 "essentially" and "albeit" and "in different guises" is three hedges in one sentence. At
@@ -129,27 +132,45 @@ paragraph and twice in the next ("...silence. ...why the room goes silent ...mis
 Compare each noun against a dictionary in context, then each adjective, then the
 sentence that carries no information gets cut.
 
-**13. Lead with and explain what it IS, never what it is NOT.** Sentences such as "X did not start as Y; it grew out of Z", "I did not do X; I did Y", or "X is/was not Y" are **FORBIDDEN**: never open with or explain what something isn't or what you didn't do. Lead with and explain what it is, what happened, and what you did. Same for disguised negations ("stops looking like X; it starts looking like Y") and negated or "rather than" tails that dismiss a strawman ("starts from the person, not the org chart" -> "starts from the person"; "its purpose is context hygiene rather than prompt cleverness" -> "its purpose is context hygiene"). A contrast that belongs to a cited author's substantive argument ("a context-management strategy rather than a source of new model intelligence") is fine. Every claim also stays concrete: replace abstractions ("the future collapses") with the observable mechanism ("when the output reads like AI, it becomes quickly boring, stale, and attention dissipates").
+**13. Lead with and explain what it IS, never what it is NOT.** Sentences such as "X did not start as Y; it grew out of Z", "I did not do X; I did Y", or "X is/was not Y" are **FORBIDDEN**: never open with or explain what something isn't or what you didn't do. Lead with and explain what it is, what happened, and what you did. Same for disguised negations ("stops looking like X; it starts looking like Y", "is no longer X; it is Y", "turns X away from A and into B", "owns zero magic fixes") and negated or "rather than" tails that dismiss a strawman ("starts from the person, not the org chart" -> "starts from the person"; "its purpose is context hygiene rather than prompt cleverness" -> "its purpose is context hygiene"), including in headings ("I wanted to share what I read, not what a model invents" -> "I wanted to share what I read, in my own words"). A contrast that belongs to a cited author's substantive argument ("a context-management strategy rather than a source of new model intelligence") is fine. Every claim also stays concrete: replace abstractions ("the future collapses") with the observable mechanism ("when the output reads like AI, it becomes quickly boring, stale, and attention dissipates").
 
 **14. Advice reads as conditional, not as an order.** "Put two researchers in that room"
 -> "If you put two researchers in that room, the silence changes meaning." Imperatives
-survive only inside checklists. No count fragments ("Four feelings, four readings."):
+survive only inside checklists. Address the reader directly: turn impersonal policy prose
+("teams start with a fixed workflow", "For builders..., the practical rule is") into
+conditional "you" sentences ("If the steps are predictable, you start with a fixed workflow").
+Indirect rubrics ("The debate asks whether X", "structured traces tell whether A, B, or C")
+become direct questions, capped at about one question cluster per section so the draft never
+slips into a Q-and-A cadence. No count fragments ("Four feelings, four readings."):
 open with the example ("Anger can signal an injustice."). Explain mechanisms plainly, no
 ceremonial verbs ("gave him the word" -> "the term comes from Winnicott, via Petriglieri").
 Every transition sentence carries a concrete detail or a condition, nothing else.
 No hanging aphorisms ("optimism becomes part of the job"): a consequence clause names
 the actor and the mechanism, never just the resulting state.
 Shapes that fail this test, and their fix:
-- Section-opening bridges that recap or forecast ("Returning to X's question, the picture
-  splits cleanly.", "That disconnect will hurt companies far more in the next five years.",
-  "Stripping away X has a cost that shows up quickly."): open on the first fact or case. A
-  short reason that sets up a distinction stays ("It makes sense to distinguish X from Y:").
-- Announcer recaps ("That is what X looks like when applied to Y.", "Both failures stem
-  from the same break."): delete; the evidence already made the point.
-- Reveal frames ("People usually treat X as Y. The deeper problem is harder to catch:"):
-  state the claim directly.
-- Strawman consensus ("Most commentary draws one predictable lesson"): name a source, or
-  write "a common reading".
+- Section-opening bridges that recap, zoom out, or forecast ("Returning to X's question, the
+  picture splits cleanly.", "Zooming back out from...", "That disconnect will hurt companies
+  far more in the next five years.", "Stripping away X has a cost that shows up quickly."):
+  open on the first fact or case. A short reason that sets up a distinction stays ("It makes
+  sense to distinguish X from Y:").
+- Ordinal debate scaffolds and count wrappers ("The second debate asks whether...", "Critics
+  push back on two hard limits", "Other peer-reviewed data show sharper limits"): ask the
+  question directly or open on the named critic.
+- Announcer recaps, wrappers, and echo closers ("That is what X looks like when applied to Y.",
+  "Both failures stem from the same break.", "Architecture becomes concrete when...",
+  "sounds abstract until...", "Putting those choices side by side clarifies...", "One gotcha
+  worth knowing:", "the core habit behind all of this", "That split is the whole method",
+  "from earlier in this article", or a last sentence that repeats an earlier sentence of the
+  same paragraph): delete or turn into a direct question.
+- Reveal frames ("People usually treat X as Y. The deeper problem is harder to catch:",
+  "runs deeper than", "What works/survives... is", "for one basic reason:"): state the claim
+  directly with its source.
+- Universal dramatic openers and generic-audience maxims ("Every hand-crafted wrapper
+  eventually meets...", "For builders designing X today, the practical rule is..."): open on
+  the sourced idea, or address the reader with "If you...".
+- Strawman consensus ("Most commentary draws one predictable lesson", "a claim common across
+  leadership books"): name a source, or write "a common reading".
+- Third-person self-reference ("the human at the keyboard decided"): write "I".
 
 **15. Scenes state their causes.** Every new fact in a scene traces to a cause introduced
 earlier in the same scene (revenue falls -> the CEO announces a restructuring -> people fear
@@ -174,6 +195,9 @@ sentence. Several concrete sentences let the room hold the mood (stiff faces, po
 hands, sound, and the tension people sit with) before the text turns to analysis. Stay at
 one level in description mode: write only what people say, do, look at, and hold, plus
 physical room details, without attaching motives or naming internal feelings inside the scene.
+The closing scene follows the same rule: keep forecasts and polarity commentary before the
+closing scene, never inside it. Every detail the analysis cites from a scene must match what
+happened in that scene (if the speaker wrote on a whiteboard, do not call it a blank slide).
 
 **16. Do not be elliptical ("don't make me think"), and avoid A-to-B-to-C progressions.**
 When you follow a scene with a researcher, concept, or theory, state the link to the scene
@@ -185,7 +209,9 @@ state directly what the person studies and what it explains in the room.
 95% of their AI work"), state it once, where you introduce it or cite its source. Later mentions use
 plain words ("most of it", "the one that works", "nineteen of twenty drafts"). The same
 percentage three or four times in one article reads like a slogan, and an unsourced figure
-repeated sounds more certain than the evidence allows.
+repeated sounds more certain than the evidence allows. Distinct measurements that happen to
+share a value (for example, an 80% calibration bucket in one section and 80% lay agreement
+in another) are not a slogan; only the same claim repeated counts.
 
 ## 2. House style, measured from the author's published pages
 

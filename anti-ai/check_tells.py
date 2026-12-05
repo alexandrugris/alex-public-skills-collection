@@ -263,16 +263,45 @@ def structural_heuristics(text, path):
                     }
                 )
                 break
-    pcts = Counter(re.findall(r"(?<![\w.])\d{1,3}(?:\.\d+)?%", text))
+    stat_body = re.split(r"(?m)^## (?:Annex|Sources)\b", text, maxsplit=1)[0]
+    stat_body = re.sub(r"(?m)^\s*\|.*$", "", stat_body)
+    stat_body = re.sub(
+        r"(?<![\w.])\d{1,3}(?:\.\d+)?%\s*(?:to|[-–—])\s*\d{1,3}(?:\.\d+)?%",
+        "",
+        stat_body,
+    )
+    pcts = Counter()
+    for sent in re.split(r"(?<=[.!?])\s+", stat_body):
+        for pct in set(re.findall(r"(?<![\w.])\d{1,3}(?:\.\d+)?%", sent)):
+            pcts[pct] += 1
     for pct, n in pcts.most_common(1):
         if n >= 3:
             notes.append(
                 {
                     "id": "struct.repeated_stat",
-            "cat": "structure",
+                    "cat": "structure",
                     "severity": "low",
-                    "label": "%s appears %d times" % (pct, n),
+                    "label": "%s appears in %d sentences" % (pct, n),
                     "fix": "Spune cifra o data, unde e sursa; apoi: most of it, nineteen of twenty.",
+                    "line": 1,
+                }
+            )
+    body_no_sources = re.split(r"(?m)^## Sources\b", text, maxsplit=1)[0]
+    q_spans = quote_spans(body_no_sources)
+    for label_word, pat in (
+        ("sharp*", re.compile(r"\bsharp(?:er|est|ly)?\b", re.I)),
+        ("clash*", re.compile(r"\bclash(?:es|ed|ing)?\b", re.I)),
+        ("directly", re.compile(r"\bdirectly\b", re.I)),
+    ):
+        hits_w = [m for m in pat.finditer(body_no_sources) if not in_quotes(m.start(), q_spans)]
+        if len(hits_w) >= 5:
+            notes.append(
+                {
+                    "id": "struct.repeated_word",
+                    "cat": "structure",
+                    "severity": "low",
+                    "label": "'%s' appears %d times" % (label_word, len(hits_w)),
+                    "fix": "Rareste ticul lexical: variaza verbul sau taie intensificatorul.",
                     "line": 1,
                 }
             )
@@ -454,6 +483,54 @@ def house_style_notes(text, path):
                 "severity": "low",
                 "label": "%.0f%% din cuvinte au 10+ litere" % (long_share * 100),
                 "fix": "Simplifica: inlocuieste cu echivalentul scurt.",
+                "line": 1,
+            })
+    body_main = re.split(r"(?m)^## (?:Annex|Sources)\b", text, maxsplit=1)[0]
+    prose_lines = [
+        ln for ln in body_main.splitlines()
+        if ln.strip()
+        and not ln.lstrip().startswith(("#", "|", "-", "*", "+"))
+        and not re.match(r"^\s*\d+[.)]\s+", ln)
+    ]
+    prose_text = "\n".join(prose_lines)
+    prose_sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", prose_text) if s.strip()]
+    prose_lens = [len(s.split()) for s in prose_sents]
+    if len(prose_lens) >= 12:
+        prose_mean = sum(prose_lens) / float(len(prose_lens))
+        if prose_mean > 22.0:
+            notes.append({
+                "id": "house.avg_sentence",
+                "cat": "house",
+                "severity": "low",
+                "label": "medie proza %.1f cuvinte (vocea recenta: ~15, prag 22)" % prose_mean,
+                "fix": "Taie propozitiile compuse: o afirmatie scurta, apoi mecanismul.",
+                "line": 1,
+            })
+    prose_words = re.findall(r"[A-Za-z\u00c0-\u00ff']+", prose_text)
+    if len(prose_words) >= 1000:
+        you_count = len(re.findall(
+            r"\b(?:you|your|yours|yourself|yourselves|you're|you've|you'll|you'd)\b",
+            prose_text, re.I
+        ))
+        you_per_k = 1000.0 * you_count / float(len(prose_words))
+        if you_per_k < 4.0:
+            notes.append({
+                "id": "house.you_density",
+                "cat": "house",
+                "severity": "low",
+                "label": "you/your %.1f/k (vocea recenta: 10.7/k)" % you_per_k,
+                "fix": "Adreseaza-te cititorului: schimba 'teams do X' in 'if you..., you...'.",
+                "line": 1,
+            })
+        p_spans = quote_spans(prose_text)
+        q_marks = [m for m in re.finditer(r"\?", prose_text) if not in_quotes(m.start(), p_spans)]
+        if not q_marks:
+            notes.append({
+                "id": "house.no_questions",
+                "cat": "house",
+                "severity": "low",
+                "label": "0 intrebari directe in %d cuvinte de proza" % len(prose_words),
+                "fix": "Transforma o rubrica indirecta intr-o intrebare directa (max un grup pe sectiune).",
                 "line": 1,
             })
     return notes

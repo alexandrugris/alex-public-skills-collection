@@ -87,6 +87,47 @@ def verify_url_live(url, timeout=8):
         return False
 
 
+ROADMAP_STOPWORDS = {
+    "the", "and", "for", "with", "from", "into", "over", "out", "when", "how",
+    "what", "why", "yet", "but", "not", "can", "will", "all", "every", "only",
+    "your", "our", "their", "they", "that", "this", "its", "are", "one", "two",
+    "three", "four", "five", "six", "than", "more", "most",
+}
+
+
+def _content_words(text):
+    return {
+        w for w in re.findall(r"[a-z]{3,}", text.lower())
+        if w not in ROADMAP_STOPWORDS
+    }
+
+
+def _check_roadmap_headings(body_text):
+    stripped = re.sub(r"```.*?```", "", body_text, flags=re.DOTALL)
+    first_h2 = re.search(r"(?m)^##\s+", stripped)
+    if not first_h2:
+        return []
+    intro = stripped[:first_h2.start()]
+    bullets = [ln.strip() for ln in re.findall(r"(?m)^\s*[-*]\s+(.+)$", intro)]
+    if len(bullets) < 3:
+        return []
+    h2s = [
+        h.strip()
+        for h in re.findall(r"(?m)^##\s+(.+)$", stripped)
+        if not re.match(r"^(?:Sources|Annex)\b", h.strip(), re.I)
+    ]
+    if not h2s:
+        return []
+    bullet_sets = [_content_words(b) for b in bullets]
+    warns = []
+    for h in h2s:
+        hw = _content_words(h)
+        best = max((len(hw & bs) for bs in bullet_sets), default=0)
+        if best < 2 and not (len(hw) <= 2 and best >= 1):
+            warns.append("H2 does not mirror any intro roadmap bullet: %s" % h)
+    return warns
+
+
 def validate_text(text, draft_path, verify_urls=False):
     problems = []
     warnings = []
@@ -99,6 +140,8 @@ def validate_text(text, draft_path, verify_urls=False):
 
     for m in BANNED_HEADING_RE.finditer(text):
         problems.append("banned generic heading: %s" % m.group(0).strip())
+
+    warnings.extend(_check_roadmap_headings(text))
 
     all_urls = [u.rstrip(".,;:") for u in URL_RE.findall(text)]
     for u in sorted(set(all_urls)):

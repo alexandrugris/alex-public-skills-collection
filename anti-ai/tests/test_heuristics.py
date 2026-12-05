@@ -55,13 +55,49 @@ if "list.parallel_pair_long" in note_ids(V2):
 
 STAT3 = "Teams throw away 95% of drafts. Managers protect the 95% they discard. Nobody wants the 95% back."
 STAT2 = "Teams throw away 95% of drafts. Later they keep the 95% they need for audits."
+STAT_EXEMPT = (
+    "Window hits 70% to 80% full. A predicted 80% means it fails 80% of the time. "
+    "Lay judges agreed 80% of the time.\n"
+    "| Metric | 80% |\n"
+    "## Annex\n"
+    "The study found 80% agreement and 75%–80% recall."
+)
 if "struct.repeated_stat" not in note_ids(STAT3):
     failures.append("figure repeated 3 times not caught")
 if "struct.repeated_stat" in note_ids(STAT2):
     failures.append("figure repeated twice false-fired")
+if "struct.repeated_stat" in note_ids(STAT_EXEMPT):
+    failures.append("range/table/annex/same-sentence stat false-fired")
+
+WORD5 = "A sharp drop. A sharper cut. The sharpest edge. It rose sharply. Another sharp turn."
+WORD4 = "A sharp drop. A sharper cut. The sharpest edge. It rose sharply."
+if "struct.repeated_word" not in note_ids(WORD5):
+    failures.append("repeated intensifier 5 times not caught")
+if "struct.repeated_word" in note_ids(WORD4):
+    failures.append("repeated intensifier 4 times false-fired")
+
+LONG_PROSE = " ".join(
+    ["Teams run a thorough planning meeting every Monday morning before shipping any feature to paying customers across three separate regional clusters in production."] * 14
+)
+SHORT_PROSE = " ".join(["Teams ship code every Monday morning. They check the logs."] * 14)
+if "house.avg_sentence" not in note_ids(LONG_PROSE):
+    failures.append("long average prose sentence not caught")
+if "house.avg_sentence" in note_ids(SHORT_PROSE):
+    failures.append("short average prose sentence false-fired")
+
+IMPERSONAL_1K = " ".join(["Teams ship small changes to production every single week without waiting for committees."] * 85)
+ADDRESSED_1K = " ".join(["You ship small changes to production every week. Do you check your logs?"] * 85)
+if "house.you_density" not in note_ids(IMPERSONAL_1K):
+    failures.append("low you/your density not caught")
+if "house.you_density" in note_ids(ADDRESSED_1K):
+    failures.append("healthy you/your density false-fired")
+if "house.no_questions" not in note_ids(IMPERSONAL_1K):
+    failures.append("zero direct questions not caught")
+if "house.no_questions" in note_ids(ADDRESSED_1K):
+    failures.append("text with direct questions false-fired")
 
 if failures:
     for f in failures:
         print("FAIL:", f)
     sys.exit(1)
-print("heuristics: 6/6 cases in declared direction")
+print("heuristics: 15/15 cases in declared direction")

@@ -149,6 +149,32 @@ class TestValidateDraftUnit(unittest.TestCase):
         self.assertEqual(rc, 1)
         self.assertTrue(any("missing from `## Sources`" in p for p in res["problems"]))
 
+    def test_roadmap_h2_alignment_warning(self):
+        drifted = (
+            "# Small scripts win.\n\n"
+            "Three claims follow:\n\n"
+            "- **Keep writes single-threaded:** one loop edits files.\n"
+            "- **Check outputs with binary tests:** verify final state.\n"
+            "- **Isolate browser reviews:** separate builders from evaluators.\n\n"
+            "## Keep writes single-threaded.\n\n"
+            "See [spec](https://agentskills.io/specification).\n\n"
+            "## The closing chapter on vendor pitches.\n\n"
+            "Read the numbers carefully.\n\n"
+            "## Sources\n\n"
+            "- [Spec](https://agentskills.io/specification)\n"
+        )
+        rc, res = self.run_val(drifted)
+        self.assertEqual(rc, 0, res)
+        self.assertTrue(any("H2 does not mirror" in w for w in res["warnings"]), res)
+
+        aligned = drifted.replace(
+            "## The closing chapter on vendor pitches.",
+            "## Isolate browser reviews across agents.",
+        )
+        rc2, res2 = self.run_val(aligned)
+        self.assertEqual(rc2, 0, res2)
+        self.assertFalse(any("H2 does not mirror" in w for w in res2["warnings"]), res2)
+
 
 class TestCheckStyledUnit(unittest.TestCase):
     def test_official_brand_templates_and_architecture_html_pass(self):
