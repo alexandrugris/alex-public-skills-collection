@@ -1,4 +1,4 @@
-# Building agents takes fifteen minutes. But is it enough? 
+# Building agents takes fifteen minutes. But is it enough?
 
 *Between September 2025 and November 2026, the pace of development in AI agents shifted the bottleneck from wiring tools into a demo to proving reliability across multi-hour runs. This guide covers the architectures production agents use, the tradeoffs of building your own runtime, what Playwright and Jev loops send over the wire, and which industry claims to discount.*
 

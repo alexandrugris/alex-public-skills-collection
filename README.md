@@ -30,7 +30,7 @@ flowchart TB
     SV -->|"voice check after surgical fix"| AA
     BW <-->|"medium constraints & overflow cuts"| AS
     AS -->|"lint kickers, ledes, captions"| AA
-    AA --> GATE["bash run_all.sh<br/>13 controls + tests/ unit suite"]
+    AA --> GATE["bash run_all.sh<br/>14 controls + tests/ unit suite"]
     BW --> GATE
     SV --> GATE
     AS --> GATE
@@ -246,7 +246,7 @@ python3 anti-ai/scripts/examples.py promote-fixtures --dry-run
 
 - **`blog-writer`:** When a failure repeats across drafts (for instance, a new banned heading shape or broken link pattern), add the prose instruction to the pass file that owns it (`research.md`, `developmental-editor.md`, `copy-editor.md`, or `fact-checker.md`), encode the mechanical part in `blog-writer/tests/validate_draft.py`, and add a unit test in `tests/test_checkers_unit.py`.
 - **`alexandru-style`:** Edit `alexandru-style/brand/references/tokens.css` first (the single source of truth), mirror any color token change in `alexandru-style/design-system.md`, enforce new mechanical constraints in `alexandru-style/tests/check_styled.py`, and run `bash run_all.sh` (which verifies token sync, all three HTML templates, and the archive SHA-256).
-- **Routing and end-to-end evals (`evals/`):** When you edit a `SKILL.md` `description` field, test routing against `evals/triggers.csv` (30 prompts including 10 negative controls). When you change workflow behavior, grade baseline vs skill-enabled outputs with `python3 evals/graders.py --case <id> --artifact <file>`.
+- **Routing and end-to-end evals (`evals/`):** When you edit a `SKILL.md` `description` field, test routing against `evals/triggers.csv` (34 prompts including 10 negative controls). When you change workflow behavior, grade baseline vs skill-enabled outputs with `python3 evals/graders.py --case <id> --artifact <file>`.
 
 ## Repository layout & verification
 

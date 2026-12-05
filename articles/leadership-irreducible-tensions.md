@@ -1,4 +1,4 @@
-*FROM THE TRENCHES · LEADERSHIP · NOVEMBER 2026*
+FROM THE TRENCHES · LEADERSHIP · 2026-11
 
 # Leaders hold tensions, until they have to choose
 
