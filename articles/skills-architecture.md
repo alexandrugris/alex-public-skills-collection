@@ -4,15 +4,13 @@ FROM THE TRENCHES · AGENT SKILLS · 2026-11-19
 
 For years I have kept a reading list. This list has grown so long (and it still grows) that I will probably never touch most of the entries. I still wanted to get to them, so the only choice I have is to summarize them, get the gist, and move forward. AI can help, and I want it to sound human. Not the usual AI voice: the same metaphors, the same inflated verbs, the same closing moral.
 
-For the last two months I have been listening almost exclusively to podcasts I made for myself, because I wanted content customized to what I am interested in this week. That felt like the future: high-quality content, extremely customized, produced on demand. I believe that future is real. But customization only works if the agent writes in your voice and follows your rules. You need to write your taste down once, as files the agent loads in every chat. These three skills do that for mine.
-
-So each skill does one job:
+So I made the leap. For the last two months I have been listening almost exclusively to podcasts I made for myself, because I wanted content customized to what I was interested in that particular week. And it feels like the future: high-quality content, extremely customized, produced on demand. But this degree of customization, this future, only works if the agent writes in your voice and follows your rules. Hence the problem : how to write your taste down once, as files the production agent loads and evolves every time. These three skills do that for mine.
 
 - **`anti-ai` keeps prose human:** my measured voice as 473 regex patterns plus house rules, run as code, not as a prompt.
 - **`blog-writer` is the pipeline that produced this post:** research with real links, structure, voice, lint, fact-check, and a gate that waits for my approval.
 - **`alexandru-style` is my site's design system:** 18 tokens and templates, so anything rendered looks like alexandrugris.ro.
 
-## Each skill is one folder: a manifest, references, code, and controls.
+## Structure: one folder, a manifest, references, code, and controls.
 
 The layout repeats three times. A `SKILL.md` manifest carries the frontmatter (a `name`, and a `description` written as a trigger: "use when ...") plus the instructions. A `references/` directory holds the detail, which the agent reads on demand. Code does the mechanical work. A `tests/` directory holds controls in both directions: cases that must pass and cases that must fail.
 
