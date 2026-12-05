@@ -21,7 +21,9 @@ cuvinte) si 2014-2025 (eseuri, ~10.400 cuvinte). Vocea curenta = era recenta:
 1. Daca e lista, e lista. Bullet points cu lead ingrosat. Nu trei propozitii paralele
    mascate in proza. ("If it is bullet points, make it bullet points, if not, write the idea.")
 2. Daca nu e lista, scrie ideea. Propozitii pline, nu bullet points.
-3. Fara moralitate la final. Se termina pe imagine sau fapt, nu pe maxima.
+3. Fara moralitate la final, nici la finalul unui paragraf sau al unei sectiuni. Se termina pe
+   imagine sau fapt, nu pe maxima. Concluzia e permisa: decurge din dovezile din acelasi paragraf
+   si numeste actorul. Maxima trece testul posterului: subiect general, adevarata despre orice.
 4. Heading = propozitie declarativa cu punct final.
 5. Nucleu de 12-22 de cuvinte. Enumararile pot alerga lung, dar nu peste tot; clauzele din
    enumeratii raman scurte (max 22). Zero em-dash. Colon ca pauza de apoteza.

@@ -112,6 +112,10 @@ most one hedge per sentence, zero is better. Name the source instead of "experts
 **10. No moral at the end.**
 Sections and paragraphs end on an image, a fact, a dry observation or an unresolved question,
 never on an aphorism. If the last sentence could go on a poster, it is too much.
+A conclusion is allowed: it follows from the evidence in that same paragraph and names its
+actor ("Management layers exist to protect creative space, alongside coordinating work.").
+A moral fails the poster test: a general subject, no actor from the text, true of any topic
+("In a world of cheap supply, editorial taste decides who wins customers.").
 
 **11. Rhythm.**
 Sentences with a 12-22 word core. Enumerations are house style and may run long, but their
@@ -135,6 +139,17 @@ ceremonial verbs ("gave him the word" -> "the term comes from Winnicott, via Pet
 Every transition sentence carries a concrete detail or a condition, nothing else.
 No hanging aphorisms ("optimism becomes part of the job"): a consequence clause names
 the actor and the mechanism, never just the resulting state.
+Shapes that fail this test, and their fix:
+- Section-opening bridges that recap or forecast ("Returning to X's question, the picture
+  splits cleanly.", "That disconnect will hurt companies far more in the next five years.",
+  "Stripping away X has a cost that shows up quickly."): open on the first fact or case. A
+  short reason that sets up a distinction stays ("It makes sense to distinguish X from Y:").
+- Announcer recaps ("That is what X looks like when applied to Y.", "Both failures stem
+  from the same break."): delete; the evidence already made the point.
+- Reveal frames ("People usually treat X as Y. The deeper problem is harder to catch:"):
+  state the claim directly.
+- Strawman consensus ("Most commentary draws one predictable lesson"): name a source, or
+  write "a common reading".
 
 **15. Scenes state their causes.** Every new fact in a scene traces to a cause introduced
 earlier in the same scene (revenue falls -> the CEO announces a restructuring -> people fear
@@ -165,6 +180,12 @@ When you follow a scene with a researcher, concept, or theory, state the link to
 explicitly in plain words. Never leave the reader to jump between the story and an abstract
 summary. Avoid chained rhetorical funnels ("He starts from X, asking Y. His answer is Z."):
 state directly what the person studies and what it explains in the room.
+
+**17. Say a key figure once.** When a number stands for the argument ("teams throw away
+95% of their AI work"), state it once, where you introduce it or cite its source. Later mentions use
+plain words ("most of it", "the one that works", "nineteen of twenty drafts"). The same
+percentage three or four times in one article reads like a slogan, and an unsourced figure
+repeated sounds more certain than the evidence allows.
 
 ## 2. House style, measured from the author's published pages
 

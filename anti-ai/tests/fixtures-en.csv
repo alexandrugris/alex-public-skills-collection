@@ -107,3 +107,17 @@ en,PASS,,"Even when you are not ready or do not know what to do next. Don’t wa
 en,PASS,,"You have someone to manage above you too. That’s fine, but remember that your #1 loyalty is the quality of the project in your studio."
 en,PASS,,Nothing has higher priority. Anything that your boss tells you to do needs to harmonize with your projects needs.
 en,FAIL,honesty.to_be_honest,"To be honest, you yourself should make that decision."
+en,FAIL,structure.reveal_deeper,The deeper problem is harder to catch: the slop works.
+en,PASS,,The deeper problem with the old van was a cracked seal.
+en,FAIL,structure.announcer_recap,That is what total control looks like when applied to people.
+en,PASS,,That is what the logs look like after a restart.
+en,FAIL,structure.same_root,Both failures stem from the same break.
+en,PASS,,Both vans came from the same factory in Arad.
+en,FAIL,structure.returning_bridge,"Returning to the solo sprint, the career picture splits cleanly."
+en,PASS,,The team is returning to the office in May.
+en,FAIL,structure.strawman_consensus,Most Silicon Valley commentary draws one predictable lesson from those two pieces.
+en,PASS,,A 2024 Gallup survey drew one lesson from those two pieces.
+en,FAIL,weight.earns_seat,The human manager who earns their seat does three things.
+en,PASS,,The fund earns a seat on the board after the second round.
+en,FAIL,metaphor.upside_down,"Inside the company, the manager's job turns upside down."
+en,PASS,,He turned the bucket upside down and sat on it.

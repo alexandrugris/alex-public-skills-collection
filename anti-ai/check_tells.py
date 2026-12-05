@@ -263,6 +263,19 @@ def structural_heuristics(text, path):
                     }
                 )
                 break
+    pcts = Counter(re.findall(r"(?<![\w.])\d{1,3}(?:\.\d+)?%", text))
+    for pct, n in pcts.most_common(1):
+        if n >= 3:
+            notes.append(
+                {
+                    "id": "struct.repeated_stat",
+            "cat": "structure",
+                    "severity": "low",
+                    "label": "%s appears %d times" % (pct, n),
+                    "fix": "Spune cifra o data, unde e sursa; apoi: most of it, nineteen of twenty.",
+                    "line": 1,
+                }
+            )
     words = len(re.findall(r"[A-Za-zÀ-ÿ]+", text))
     if words:
         lens = [len(s.split()) for s in re.split(r"(?<=[.!?])\s+", text) if s.strip()]

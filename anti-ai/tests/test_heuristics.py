@@ -53,8 +53,15 @@ if "list.parallel_pair_long" not in note_ids(PAIR):
 if "list.parallel_pair_long" in note_ids(V2):
     failures.append("V2 false-fired parallel_pair_long")
 
+STAT3 = "Teams throw away 95% of drafts. Managers protect the 95% they discard. Nobody wants the 95% back."
+STAT2 = "Teams throw away 95% of drafts. Later they keep the 95% they need for audits."
+if "struct.repeated_stat" not in note_ids(STAT3):
+    failures.append("figure repeated 3 times not caught")
+if "struct.repeated_stat" in note_ids(STAT2):
+    failures.append("figure repeated twice false-fired")
+
 if failures:
     for f in failures:
         print("FAIL:", f)
     sys.exit(1)
-print("heuristics: 4/4 cases in declared direction")
+print("heuristics: 6/6 cases in declared direction")

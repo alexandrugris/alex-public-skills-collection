@@ -19,7 +19,9 @@ apoi un paragraf care spune DE CE. Asa arata lista lui.
 1. Daca e lista, e lista. Bullet points cu lead ingrosat. Nu trei propozitii paralele mascate in proza.
    (Alex, 19 nov 2026: If it is bullet points, make it bullet points, if not, write the idea.)
 2. Daca nu e lista, scrie ideea. Propozitii pline, nu bullet points.
-3. Fara moralitate la final. Textul se termina pe o imagine sau pe un fapt, nu pe o maxima.
+3. Fara moralitate la final, nici la finalul unui paragraf sau al unei sectiuni. Textul se termina
+   pe o imagine sau pe un fapt, nu pe o maxima. Concluzia care decurge din dovezile paragrafului si
+   numeste actorul e permisa (Alex, 5 dec 2026: "this is a conclusion, not a moral").
 4. Heading = propozitie declarativa cu punct final. Europe wrote the answer down two centuries ago.
 5. Nucleu de 12-22 de cuvinte. Enumararile pot alerga lung (postul de leadership: medie 28.5), dar nu
    peste tot; clauzele din enumerate raman scurte. Zero em-dash. Colon ca pauza de apoteza.

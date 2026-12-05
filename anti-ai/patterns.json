@@ -1,6 +1,6 @@
 {
-  "version": "0.15.1",
-  "updated": "2026-11-21",
+  "version": "0.16.0",
+  "updated": "2026-12-05",
   "categories": {
     "chat": "Resturi de chatbot",
     "inflated": "Vocabular umflat",
@@ -10446,6 +10446,69 @@
       "regex": "\\bhardest\\s+(?:tradeoff|trade-off|problem|part|choice|decision|challenge|question|step|piece)\\b",
       "label": "hardest + abstract noun (AI superlative without personal hardship)",
       "fix": "Spune mecanismul concret al compromisului sau al blocajului."
+    },
+    {
+      "id": "structure.reveal_deeper",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bthe (?:deeper|real|bigger|underlying) (?:problem|issue|risk) is[^.\\n]{0,40}:",
+      "label": "the deeper problem is harder to catch: (reveal frame)",
+      "fix": "Spune afirmatia direct, fara setup si dezvaluire."
+    },
+    {
+      "id": "structure.announcer_recap",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bthat is what [^.\\n]{3,80} looks? like when\\b",
+      "label": "that is what X looks like when (announcer recap)",
+      "fix": "Taie: dovezile au spus deja asta."
+    },
+    {
+      "id": "structure.same_root",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:both|all|these) (?:failures|cases|problems|stories|examples|mistakes) (?:stem|come|flow|spring) from the same\\b",
+      "label": "both failures stem from the same break (recap)",
+      "fix": "Taie recapitularea; pastreaza consecinta concreta."
+    },
+    {
+      "id": "structure.returning_bridge",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "(?m)^returning to\\b[^.\\n]{0,160},",
+      "label": "Returning to X, ... (section-opening bridge)",
+      "fix": "Deschide sectiunea pe primul fapt sau caz."
+    },
+    {
+      "id": "structure.strawman_consensus",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bmost (?:\\w+ ){0,2}(?:commentary|commentators|observers|pundits|coverage) (?:draws?|takes?|reaches?) (?:one|the same|a) (?:predictable|obvious|familiar) (?:lesson|conclusion)\\b",
+      "label": "most commentary draws one predictable lesson (strawman consensus)",
+      "fix": "Numeste sursa sau scrie: a common reading."
+    },
+    {
+      "id": "weight.earns_seat",
+      "cat": "weight",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\bearns? (?:their|a|its|his|her|your) seat\\b(?! (?:on|at) the (?:board|table of directors))",
+      "label": "earns their seat (weight verb)",
+      "fix": "Spune ce face omul concret: worth keeping, does X."
+    },
+    {
+      "id": "metaphor.upside_down",
+      "cat": "structure",
+      "lang": "any",
+      "severity": "medium",
+      "regex": "\\b(?:job|role|world|model|industry|picture|logic|career|life|org chart) (?:turns?|turned|is turned|flips?|flipped) upside down\\b",
+      "label": "job turns upside down (dead metaphor)",
+      "fix": "Spune ce se schimba concret."
     }
   ]
 }
