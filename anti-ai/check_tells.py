@@ -6,8 +6,11 @@ AI tell in the given files/directories, with line numbers, severity and fix.
 
 Usage:
     python3 check_tells.py <file-or-dir> [...] [--json] [--cat chat,inflated]
-                           [--severity high] [--density]
+                           [--severity high] [--density] [--lang auto|all|en|ro|fr]
     python3 check_tells.py --fixtures tests/fixtures-ro.csv tests/fixtures-fr.csv
+
+--lang auto (default) detects each file's language and scopes rules to it; when the
+detected language is English, patterns carrying a fix_en field report that English hint.
 
 The --fixtures mode scores trap sentences (CSV: lang,expect,exid,text). expect=FAIL
 must fire pattern exid; expect=PASS must fire nothing. Only the regex blocklist runs;
@@ -162,6 +165,26 @@ def _lang_allowed(item_lang, target_lang):
     return il == target_lang.lower()
 
 
+_RO_MARKS = re.compile(r"[ăĂâÂîÎșȘțȚ]")
+_FR_MARKS = re.compile(r"[àâäçéèêëîïôöùûüÿœæÀÂÄÇÉÈÊËÎÏÔÖÙÛÜ]")
+_EN_STOPS = re.compile(r"\b(?:the|and|to|of|in|is|that|it|for|with|as|on|at|by|an|be|this|are|was|were|have|has|not|but|you|he|she|they|we)\b", re.I)
+_RO_WORDS = re.compile(r"\b(?:și|este|sunt|pentru|din|care|cea|cel|acesta|aceasta|foarte|despre|prin|mai|fi|fost|avea|vom)\b", re.I)
+_FR_WORDS = re.compile(r"\b(?:les|des|une|est|pour|dans|avec|sur|pas|plus|nous|vous|être|avoir|dans)\b", re.I)
+
+
+def detect_lang(text):
+    """Best-effort language of a prose sample: 'ro', 'fr', or 'en' (default)."""
+    sample = text[:20000]
+    ro = len(_RO_MARKS.findall(sample)) + 2 * len(_RO_WORDS.findall(sample))
+    fr = len(_FR_MARKS.findall(sample)) + 2 * len(_FR_WORDS.findall(sample))
+    en = len(_EN_STOPS.findall(sample))
+    if ro >= 3 and ro > en:
+        return "ro"
+    if fr >= 3 and fr > en:
+        return "fr"
+    return "en"
+
+
 EXEMPT_LOG = []
 
 
@@ -203,13 +226,16 @@ def scan(text, data, cats=None, min_sev=None, lang=None):
                     EXEMPT_LOG.append({"id": item["id"], "why": "literal",
                                        "match": match.group(0)[:60]})
                     continue
+            fix = item["fix"]
+            if lang == "en" and item.get("fix_en"):
+                fix = item["fix_en"]
             hits.append(
                 {
                     "id": item["id"],
                     "cat": item["cat"],
                     "severity": item["severity"],
                     "label": item["label"],
-                    "fix": item["fix"],
+                    "fix": fix,
                     "line": line_of(text, match.start()),
                     "match": match.group(0)[:120],
                     "after": after,
@@ -609,8 +635,8 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--cat", help="comma separated categories")
     ap.add_argument("--severity", choices=["low", "medium", "high"])
-    ap.add_argument("--lang", choices=["all", "en", "ro", "fr"], default="all",
-                    help="scope language-specific rules (default: all)")
+    ap.add_argument("--lang", choices=["auto", "all", "en", "ro", "fr"], default="auto",
+                    help="scope language-specific rules (default: auto-detect per file)")
     ap.add_argument("--density", action="store_true", help="hits per 1000 words")
     ap.add_argument("--fail-on", choices=["high", "medium"],
                     help="exit 1 if verdict reaches this severity")
@@ -640,7 +666,8 @@ def main():
             continue
         text = mask_non_prose(raw_text) if path.lower().endswith(".md") else raw_text
         total_words += len(WORD_RE.findall(text))
-        for hit in scan(text, data, cats, args.severity, lang=args.lang):
+        eff_lang = args.lang if args.lang != "auto" else detect_lang(text)
+        for hit in scan(text, data, cats, args.severity, lang=eff_lang):
             hit["file"] = path
             all_hits.append(hit)
         for ex in EXEMPT_LOG:
@@ -655,7 +682,7 @@ def main():
             + house_style_notes(text, path)
         )
         for note in extra:
-            if args.lang in ("ro", "fr") and note["id"] in ("house.word_len", "house.long_words"):
+            if eff_lang in ("ro", "fr") and note["id"] in ("house.word_len", "house.long_words"):
                 continue
             if not _keep_hit(note, cats, args.severity):
                 continue

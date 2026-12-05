@@ -22,7 +22,9 @@ Corrections live in `examples/corrections.jsonl`. The supplementary writing samp
 
 Paths below treat `<SKILL_DIR>` as the folder holding this `SKILL.md`, while `<file-or-dir>` accepts any path on disk (inside this collection, articles live in `articles/`):
 
-    python3 "<SKILL_DIR>/check_tells.py" <file-or-dir> [--json] [--cat chat,inflated] [--severity high] [--lang en|ro|fr]
+    python3 "<SKILL_DIR>/check_tells.py" <file-or-dir> [--json] [--cat chat,inflated] [--severity high] [--lang auto|all|en|ro|fr]
+
+`--lang` defaults to `auto`: the scanner detects each file's language and runs only the matching rules. When the detected language is English, patterns that carry a `fix_en` field report that English hint instead of the Romanian house hint.
 
 Regression gate (trilingual trap corpus, one CSV per language):
 

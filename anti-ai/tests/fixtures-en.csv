@@ -177,3 +177,5 @@ en,FAIL,metaphor.same_coin,The last two months showed me the other side of the s
 en,PASS,,The last two months showed me what customized podcasts can do.
 en,FAIL,metaphor.sharper_light,That finding puts the chief technology officer's whiteboard speech in a sharper light.
 en,PASS,,Their results explain the chief technology officer's whiteboard speech.
+en,PASS,,"I still wanted to get to them, so the only choice I have is to summarize them, get the gist, and move forward."
+en,PASS,,"I wanted content customized to what I was interested in that particular week."
