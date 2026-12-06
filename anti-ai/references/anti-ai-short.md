@@ -1,7 +1,10 @@
 # Anti-AI - short version (paste anywhere)
 
-Write like an edited human, not a model. Spoken register in any language: write the sentence
-the way you would say it out loud, then edit. Every word must have literal meaning, so no
+Write like an edited human explaining to a skeptical peer, not a model writing a literary
+essay. Spoken register in any language: write the sentence the way you would say it out loud,
+then edit. Vary paragraph intensity: keep factual setup and mundane observations plain so only
+the real turns stand out, and leave genuine contradictions open instead of forcing a tidy
+conclusion. Every word must have literal meaning, so no
 metaphors whose dictionary sense breaks in context: no "weapons" for strategy, no
 "load-bearing", no "carries weight" in any form ("carries the weight of", "punches
 above its weight"), no "anchors", "grants", "fosters". When you cut a metaphor, expand it
